@@ -2,24 +2,16 @@
 """
 Train the RNN surrogate (emulator) of the change in surface speed.
 
-RNN here is a residual neural network (class sr_RESNET). The network maps the ensemble parameters (predictors) to
+RNN here is a residual neural network (class RESNET). The network maps the ensemble parameters (predictors) to
 the coefficients of the SVD basis of the change in speed (targets). Its hyperparameters are optimised with Bayesian
 optimisation (keras-tuner); the best model is then retrained (i) on the training and validation data together and
 (ii) on the training data only, and both are saved. The loss is the Huber loss of the fields reconstructed with the
 truncated SVD basis B (matrix_loss).
 
-Created on 01/08/2023 12:07
-@author: shrro
-Modified by jdr on 3/12/2024: remove preprocessing normalization of training data
-Adapted from the training script of Rosier et al. (2025), The Cryosphere 19, 2527-2551,
-https://tc.copernicus.org/articles/19/2527/2025/
+Original code created by S. Rosier, The Cryosphere 19, 2527-2551, https://tc.copernicus.org/articles/19/2527/2025/
 
-VERSIONS OF THIS SCRIPT
-    This is the version with the output prefix v5_ (the SYNTH_PIG emulators). The AMUND emulators (prefix v4_) were
-    trained with the version v4, which differs only in the search ranges (hidden_size 10-128 in steps of 16, dropout 0-0.6,
-    n_blocks 1-4, block_depth 1-4, learning rate 1e-5 to 1e-2), the model name (resnet_v1) and the output prefix (v4_).
-
-DIFFERENCES FROM THE ORIGINAL SCRIPT (RNN_network_optimisation_SRosier.py)
+Modified by J De Rydt on 3/12/2024
+DIFFERENCES FROM THE ORIGINAL SCRIPT
     Targets and loss
     - One SVD basis B (B_trunc) and one Huber loss of the reconstructed field; the original has two output blocks
       (surface elevation change, basis Bs, and velocity, basis Bv) and adds two Huber losses.
